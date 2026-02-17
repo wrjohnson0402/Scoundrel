@@ -1,0 +1,217 @@
+@page "/"
+@using Scoundrel.Core
+@inject GameService GameService
+
+<PageTitle>Scoundrel</PageTitle>
+
+<div class="game-container">
+        <div class="header">
+            <div class="title-section">
+                <h1>Scoundrel</h1>
+                <button class="help-button" @onclick="ToggleRules">❓ How to Play</button>
+            </div>
+            <div class="stats">
+                <div class="health">❤️ Health: @GameService.State.HeroHealth / 20</div>
+                <div class="deck-count">🎴 Dungeon: @GameService.State.Deck.CardsRemaining cards</div>
+            </div>
+        </div>
+
+        @if (showRules)
+        {
+            <div class="modal-overlay" @onclick="ToggleRules">
+                <div class="modal-content" @onclick:stopPropagation="true">
+                    <div class="modal-header">
+                        <h2>How to Play Scoundrel</h2>
+                        <button class="close-button" @onclick="ToggleRules">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <h3>Objective</h3>
+                        <p>Survive through the entire dungeon deck with health remaining to win. If your health reaches 0,
+                            you lose.</p>
+
+                            <h3>Card Types</h3>
+                            <ul>
+                                <li><strong>Monsters (♣️♠️):</strong> All Clubs and Spades. Their damage equals their value
+                                    (Jack=11, Queen=12, King=13, Ace=14)</li>
+                                    <li><strong>Weapons (♦️):</strong> Diamond number cards (2-10). Reduces monster damage by the
+                                        weapon's value</li>
+                                        <li><strong>Health Potions (♥️):</strong> Heart number cards (2-10). Restores health up to
+                                            maximum of 20</li>
+                                        </ul>
+
+                                        <h3>Gameplay</h3>
+                                        <p><strong>Each Turn:</strong> Four cards are dealt face-up to create a "Room". You must choose and
+                                            play 3 of the 4 cards.</p>
+
+                                            <p><strong>When you pick a Weapon:</strong> You must equip it immediately. Your old weapon (if any)
+                                                is discarded along with any monsters on it.</p>
+
+                                                <p><strong>When you pick a Health Potion:</strong> Restore health equal to the card's value (maximum
+                                                    20). You can only use one potion per turn—if you pick two, the second is wasted.</p>
+
+                                                    <p><strong>When you pick a Monster:</strong> You can fight it barehanded (take full damage) or with
+                                                        your equipped weapon.</p>
+
+                                                        <h3>Combat with Weapons</h3>
+                                                        <p>When fighting with a weapon, subtract the weapon's value from the monster's value. You take any
+                                                            remaining damage.</p>
+                                                            <p><em>Example: Your weapon is 5, monster is Jack (11). You take 6 damage (11 - 5 = 6)</em></p>
+
+                                                            <p><strong>⚠️ Weapon Degradation:</strong> Once you use a weapon on a monster, that weapon can only
+                                                                kill monsters of equal or lesser value than the last one killed. If you try to fight a stronger
+                                                                monster, you must fight barehanded instead.</p>
+
+                                                                <p><em>Example: You use a 5 weapon on a Queen (12), then on a 6. The weapon is now locked—it can
+                                                                    only kill monsters with value 6 or less. If you encounter a 7, you must fight
+                                                                    barehanded.</em></p>
+
+                                                                    <h3>Skipping Rooms</h3>
+                                                                    <p>You may skip a room by placing all 4 cards at the bottom of the dungeon deck and dealing 4 new
+                                                                        ones. However:</p>
+                                                                        <ul>
+                                                                            <li>You cannot skip two rooms in a row</li>
+                                                                            <li>You can only skip before playing any cards, or after completing all 3 card plays</li>
+                                                                        </ul>
+
+                                                                        <h3>Winning & Losing</h3>
+                                                                        <p><strong>You Win:</strong> If you make it through the entire dungeon with health remaining</p>
+                                                                        <p><strong>You Lose:</strong> If your health reaches 0</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    </div>
+
+                                                    @if (showDamageEffect)
+                                                    {
+                                                        <div class="damage-overlay"></div>
+                                                    }
+                                                    @if (GameService.State.GameOver)
+                                                    {
+                                                        <div class="game-over">
+                                                            <h2>@(GameService.State.PlayerWon ? "Victory! 🎉" : "Defeated 💀")</h2>
+                                                            <p>Final Score: @GameService.State.HeroHealth</p>
+                                                            <button @onclick="StartNewGame">Play Again</button>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="equipped">
+                                                            <div class="weapon-slot">
+                                                                <h3>Equipped Weapon</h3>
+                                                                @if (GameService.State.EquippedWeapon != null)
+                                                                {
+                                                                    <div class="card weapon">
+                                                                        <div class="card-rank">@GameService.State.EquippedWeapon.Rank</div>
+                                                                        <div class="card-suit">@GetSuitSymbol(GameService.State.EquippedWeapon.Suit)</div>
+                                                                        <div class="card-value">Damage: @GameService.State.EquippedWeapon.Value</div>
+                                                                        @if (GameService.State.EquippedWeapon.LastMonsterKilled.HasValue)
+                                                                        {
+                                                                            <div class="degraded">Max kill: @GameService.State.EquippedWeapon.LastMonsterKilled</div>
+                                                                        }
+                                                                    </div>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <div class="empty-slot">No weapon</div>
+                                                                }
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="room">
+                                                            <h3>The Room</h3>
+                                                            <div class="cards">
+                                                                @foreach (var card in GameService.State.Board)
+                                                                {
+                                                                    <div class="card @GetCardClass(card)" @onclick="() => PlayCard(card)">
+                                                                        <div class="card-rank">@card.Rank</div>
+                                                                        <div class="card-suit">@GetSuitSymbol(card.Suit)</div>
+                                                                        <div class="card-type">@card.Type</div>
+                                                                        <div class="card-value">@card.Value</div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                            @if (GameService.State.Board.Count < 3)
+                                                            {
+                                                                <p class="hint">Choose @(3 - GameService.State.Board.Count) more card(s) this turn</p>
+                                                            }
+                                                        </div>
+
+                                                        <div class="actions">
+                                                            <button @onclick="SkipRoom" disabled="@(!GameService.CanSkipRoom)">Skip Room</button>
+                                                            @if (!GameService.CanSkipRoom)
+                                                            {
+                                                                @if (GameService.State.SkippedLastRoom)
+                                                                {
+                                                                    <p class="warning">⚠️ You cannot skip two rooms in a row!</p>
+                                                                }
+                                                                else if (GameService.State.CardsPlayedThisTurn > 0 && GameService.State.CardsPlayedThisTurn < 3)
+                                                                {
+                                                                    <p class="warning">⚠️ You must finish playing 3 cards before skipping!</p>
+                                                                }
+                                                            }
+                                                        </div>
+                                                    }
+
+@code {
+    private bool cannotSkip = false;
+    private bool showDamageEffect = false;
+    private int lastHealth;
+    private bool showRules = false;
+
+
+    protected override void OnInitialized()
+    {
+        GameService.StartNewGame();
+    }
+
+    private void StartNewGame()
+    {
+        GameService.StartNewGame();
+        cannotSkip = false;
+    }
+
+    private void PlayCard(Card card)
+    {
+        GameService.PlayCard(card);
+    }
+
+    private void ToggleRules()
+    {
+        showRules = !showRules;
+    }
+
+    private async Task TriggerDamageEffect()
+    {
+        showDamageEffect = true;
+        StateHasChanged(); // Force UI update
+
+        await Task.Delay(600); // Duration of animation in milliseconds
+
+        showDamageEffect = false;
+        StateHasChanged();
+    }
+
+    private void SkipRoom()
+    {
+        GameService.skipRoom();
+        StateHasChanged();
+    }
+
+    private string GetCardClass(Card card)
+    {
+        return card.Type.ToString().ToLower();
+    }
+
+    private string GetSuitSymbol(Suit suit)
+    {
+        return suit switch
+        {
+            Suit.Hearts => "♥️",
+            Suit.Diamonds => "♦️",
+            Suit.Clubs => "♣️",
+            Suit.Spades => "♠️",
+            _ => ""
+        };
+    }
+}

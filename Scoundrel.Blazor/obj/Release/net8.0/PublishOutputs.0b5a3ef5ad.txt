@@ -1,0 +1,1 @@
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Blazor\bin\Release\net8.0\publish\web.config

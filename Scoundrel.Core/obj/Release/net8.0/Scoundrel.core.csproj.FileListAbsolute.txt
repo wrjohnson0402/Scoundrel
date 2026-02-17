@@ -1,0 +1,11 @@
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\bin\Release\net8.0\Scoundrel.core.deps.json
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\bin\Release\net8.0\Scoundrel.core.dll
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\bin\Release\net8.0\Scoundrel.core.pdb
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\Scoundrel.core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\Scoundrel.core.AssemblyInfoInputs.cache
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\Scoundrel.core.AssemblyInfo.cs
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\Scoundrel.core.csproj.CoreCompileInputs.cache
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\Scoundrel.core.dll
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\refint\Scoundrel.core.dll
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\Scoundrel.core.pdb
+C:\Users\wrjoh\OneDrive\Desktop\Code Stuff\VS Code\Scoundrel\Scoundrel.Core\obj\Release\net8.0\ref\Scoundrel.core.dll

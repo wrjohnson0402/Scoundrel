@@ -1,0 +1,1 @@
+namespace Scoundrel.Core;

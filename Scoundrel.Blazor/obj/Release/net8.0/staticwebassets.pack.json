@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\bin\\Release\\net8.0\\wwwroot\\_framework\\blazor.webassembly.js",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\obj\\Release\\net8.0\\compressed\\3yvkpv8ka2.gz",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js.gz"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\obj\\Release\\net8.0\\scopedcss\\bundle\\Scoundrel.Blazor.styles.css",
+      "PackagePath": "staticwebassets\\Scoundrel.Blazor.styles.css"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\wwwroot\\icon-192.png",
+      "PackagePath": "staticwebassets\\icon-192.png"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\wrjoh\\OneDrive\\Desktop\\Code Stuff\\VS Code\\Scoundrel\\Scoundrel.Blazor\\wwwroot\\sample-data\\weather.json",
+      "PackagePath": "staticwebassets\\sample-data\\weather.json"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.Scoundrel.Blazor.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.build.Scoundrel.Blazor.props",
+      "PackagePath": "build\\Scoundrel.Blazor.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.Scoundrel.Blazor.props",
+      "PackagePath": "buildMultiTargeting\\Scoundrel.Blazor.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\staticwebassets\\msbuild.buildTransitive.Scoundrel.Blazor.props",
+      "PackagePath": "buildTransitive\\Scoundrel.Blazor.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

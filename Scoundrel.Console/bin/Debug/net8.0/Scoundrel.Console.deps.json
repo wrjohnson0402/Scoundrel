@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Scoundrel.Console/1.0.0": {
+        "dependencies": {
+          "Scoundrel.Core": "1.0.0"
+        },
+        "runtime": {
+          "Scoundrel.Console.dll": {}
+        }
+      },
+      "Scoundrel.Core/1.0.0": {
+        "runtime": {
+          "Scoundrel.Core.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Scoundrel.Console/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Scoundrel.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
